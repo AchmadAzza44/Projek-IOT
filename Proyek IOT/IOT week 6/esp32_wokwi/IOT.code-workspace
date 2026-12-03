@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"name": "esp32_wokwi",
+			"path": "../../Projek-IOT/Proyek IOT/IOT week 6/esp32_wokwi"
+		}
+	],
+	"settings": {}
+}

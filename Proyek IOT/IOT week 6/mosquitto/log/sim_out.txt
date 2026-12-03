@@ -1,0 +1,28 @@
+==============================================================
+   MQTT Device Simulator  |  Lab-4 IoT FT UNIB
+==============================================================
+   Broker       : 127.0.0.1:1883
+   Client ID    : esp32-sim-node01
+   QoS          : 1
+   Keep-Alive   : 60s
+   Interval     : 1.0s
+   Count        : 3
+   Persistent   : False
+   Telemetri    : unib/rejang-lebong/kebun-kopi/node-01/telemetry
+   Status       : unib/rejang-lebong/kebun-kopi/node-01/status
+==============================================================
+Ctrl+C = keluar normal (LWT TIDAK terpicu).
+
+[12:27:18.693] [TERHUBUNG]  client_id=esp32-sim-node01
+           Status ONLINE (Retained) -> unib/rejang-lebong/kebun-kopi/node-01/status
+           Subscribe -> unib/rejang-lebong/kebun-kopi/node-01/cmd/pump
+
+[12:27:18.893] [PUBLISH] QoS=1  seq=1  mid=3
+           suhu=31.17C  lembab=69.0%  tanah=45.4%
+[12:27:19.894] [PUBLISH] QoS=1  seq=2  mid=4
+           suhu=30.47C  lembab=71.0%  tanah=43.0%
+[12:27:20.895] [PUBLISH] QoS=1  seq=3  mid=5
+           suhu=31.11C  lembab=71.8%  tanah=41.9%
+
+[12:27:20.895] [SELESAI] 3 pesan terkirim.
+[12:27:20.895] [TERPUTUS]  reason=Normal disconnection

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "Praktikum IoT FT UNIB - Minggu 6",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 80,
+      "left": 160,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 0,
+      "left": 530,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 200,
+      "left": 530,
+      "attrs": { "label": "Soil Moisture" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 100,
+      "left": 10,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 160,
+      "left": 10,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "green", []],
+    ["esp:RX0", "$serialMonitor:TX", "green", []],
+
+    ["dht1:VCC", "esp:3V3",   "red",   ["h10", "v0"]],
+    ["dht1:GND", "esp:GND.2", "black", ["h20", "v0"]],
+    ["dht1:SDA", "esp:4",     "green", ["h0",  "v0"]],
+
+    ["pot1:VCC", "esp:3V3",   "red",   ["h10", "v0"]],
+    ["pot1:GND", "esp:GND.3", "black", ["h20", "v0"]],
+    ["pot1:SIG", "esp:34",    "yellow",["h0",  "v0"]],
+
+    ["led1:A",  "r1:1",      "blue",  ["v0"]],
+    ["r1:2",    "esp:26",    "blue",  ["v0"]],
+    ["led1:C",  "esp:GND.1", "black", ["h-30","v0"]]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,23 @@
+# ============================================================
+# Docker Compose - Praktikum Minggu 6 IoT
+# Eclipse Mosquitto 2.0 Broker
+# ============================================================
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt_broker_lab6
+    restart: unless-stopped
+    ports:
+      - "1883:1883"    # MQTT TCP
+      - "9001:9001"    # MQTT WebSocket
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - iot_lab_network
+
+networks:
+  iot_lab_network:
+    driver: bridge
