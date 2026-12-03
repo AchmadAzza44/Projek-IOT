@@ -1,0 +1,9 @@
+node_modules
+dist
+backend/__pycache__
+backend/*.db
+.git
+.env
+certs
+mosquitto/config/passwd
+

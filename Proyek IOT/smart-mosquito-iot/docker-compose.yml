@@ -1,0 +1,94 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: smr-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-smr_admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-smr_mongo_pass_change_me}
+      MONGO_INITDB_DATABASE: smr_iot
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: smr-mosquitto
+    restart: unless-stopped
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/config/passwd:/mosquitto/config/passwd:ro
+      - ./certs:/mosquitto/certs:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /mosquitto/certs/server.crt || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smr-backend
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    environment:
+      SMR_DB_BACKEND: mongodb
+      SMR_MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-smr_admin}:${MONGO_INITDB_ROOT_PASSWORD:-smr_mongo_pass_change_me}@mongodb:27017/smr_iot?authSource=admin
+      SMR_MONGO_DB: smr_iot
+      SMR_MQTT_ENABLED: "true"
+      SMR_MQTT_HOST: mosquitto
+      SMR_MQTT_PORT: "8883"
+      SMR_MQTT_USERNAME: ${SMR_MQTT_USERNAME:-smr_backend}
+      SMR_MQTT_PASSWORD: ${SMR_MQTT_PASSWORD:-smr_mqtt_pass_change_me}
+      SMR_MQTT_TLS_ENABLED: "true"
+      SMR_MQTT_CA_CERT: /app/certs/ca.crt
+      SMR_MQTT_CLIENT_CERT: /app/certs/backend.crt
+      SMR_MQTT_CLIENT_KEY: /app/certs/backend.key
+      SMR_ADMIN_USERNAME: ${SMR_ADMIN_USERNAME:-admin}
+      SMR_ADMIN_PASSWORD: ${SMR_ADMIN_PASSWORD:-admin123}
+      SMR_AUTH_SECRET: ${SMR_AUTH_SECRET:-replace-with-a-long-random-secret-key}
+      SMR_CORS_ORIGINS: https://localhost,http://localhost:5173,http://127.0.0.1:5173
+      SMR_ESP32_OFFLINE_TIMEOUT_SEC: "12"
+      SMR_TEMP_ALERT_THRESHOLD_C: "34.0"
+      SMR_HUMIDITY_ALERT_THRESHOLD_PCT: "80.0"
+    volumes:
+      - ./certs:/app/certs:ro
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+        VITE_USE_MOCK_API: "false"
+        VITE_POLLING_INTERVAL_MS: "2500"
+    container_name: smr-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+
+volumes:
+  mongodb_data:
+  mosquitto_data:
+  mosquitto_log:
+
