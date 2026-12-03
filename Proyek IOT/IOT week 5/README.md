@@ -1,7 +1,5 @@
 # Lab-3: HTTP/REST (FastAPI), WebSocket Full-Duplex & Wireshark
 
-Proyek lengkap untuk memenuhi seluruh ceklis **Praktikum Minggu Ke-5 Teknologi IoT (FT UNIB)**.
-
 ## Struktur Direktori
 - `backend/main.py` — Server FastAPI + Pydantic (`201`/`422`), WebSocket `/ws/device/{node_id}` & `/ws/dashboard`, Dashboard HTML, endpoint `GET /latest`, `GET /api/v1/stats` (C6a), dan `AUTO_FLOOD_GUARD` (C6b).
 - `backend/requirements.txt` & `docker-compose.yml` — Dependensi Python & kontainerisasi.
