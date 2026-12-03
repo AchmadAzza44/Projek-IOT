@@ -1,0 +1,36 @@
+services:
+  local-broker:
+    image: eclipse-mosquitto:2
+    container_name: local-broker
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+
+  gateway-bridge:
+    build: .
+    container_name: gateway-bridge
+    restart: unless-stopped
+    depends_on:
+      - local-broker
+    environment:
+      SERIAL_PORT: "socket://host.docker.internal:5555"
+      SERIAL_BAUD: "115200"
+      MQTT_HOST: "local-broker"
+      MQTT_PORT: "1883"
+      MQTT_TOPIC: "unib/iot/telemetry"
+      ARCHIVE_CBOR: "/app/data/telemetry_archive.cbor"
+      SQLITE_DB: "/app/data/gateway_buffer.db"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Untuk Raspberry Pi / Linux dengan ESP32 fisik, buka komentar baris di bawah & ubah SERIAL_PORT menjadi /dev/ttyUSB0:
+    # devices:
+    #   - "/dev/ttyUSB0:/dev/ttyUSB0"
+    volumes:
+      - gateway_data:/app/data
+
+volumes:
+  mosquitto_data:
+  gateway_data:
