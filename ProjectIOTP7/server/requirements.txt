@@ -1,0 +1,8 @@
+# requirements.txt — Lab-5 Teknologi IoT UNIB
+aiocoap>=0.4.7
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+httpx>=0.27.0
+paho-mqtt>=2.0.0
+matplotlib>=3.8.0
+pandas>=2.2.0

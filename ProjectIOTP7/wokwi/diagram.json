@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Lab-5 Minggu 7 - CoAP & Benchmarking",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 50,
+      "left": 250,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 80,
+      "left": 250,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 120,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 50,
+      "left": 300,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 80,
+      "left": 300,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp32:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp32:RX", "$serialMonitor:TX", "", [] ],
+    [ "led_red:A", "esp32:D2", "green", [ "v0" ] ],
+    [ "led_red:C", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "esp32:GND.1", "black", [ "v0" ] ],
+    [ "led_green:A", "esp32:D5", "green", [ "v0" ] ],
+    [ "led_green:C", "r2:1", "black", [ "v0" ] ],
+    [ "r2:2", "esp32:GND.2", "black", [ "v0" ] ],
+    [ "buzzer1:1", "esp32:D18", "green", [ "v0" ] ],
+    [ "buzzer1:2", "esp32:GND.3", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

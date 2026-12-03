@@ -1,0 +1,20 @@
+# Python Dependencies untuk Lab-5 Minggu 7
+# Install: pip install -r requirements.txt
+
+# CoAP
+aiocoap>=0.4.0
+
+# HTTP Client
+httpx>=0.24.0
+
+# MQTT
+paho-mqtt>=1.6.0
+
+# Data Analysis & Plotting
+pandas>=2.0.0
+matplotlib>=3.7.0
+numpy>=1.24.0
+
+# HTTP Server (optional, untuk run lokal tanpa Docker)
+fastapi>=0.100.0
+uvicorn>=0.22.0

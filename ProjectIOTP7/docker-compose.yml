@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  # HTTP Server (FastAPI)
+  http-server:
+    build:
+      context: ./http_server
+      dockerfile: Dockerfile
+    container_name: lab5_http_server
+    ports:
+      - "8000:8000"
+    networks:
+      - lab5_net
+
+  # MQTT Broker (Mosquitto)
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: lab5_mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - lab5_net
+
+  # CoAP Server (aiocoap)
+  coap-server:
+    build:
+      context: ./coap_server
+      dockerfile: Dockerfile
+    container_name: lab5_coap_server
+    ports:
+      - "5683:5683/udp"
+    networks:
+      - lab5_net
+
+  # Benchmark Client dengan tc netem
+  bench-client:
+    build:
+      context: ./bench_client
+      dockerfile: Dockerfile
+    container_name: lab5_bench_client
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - http-server
+      - mosquitto
+      - coap-server
+    networks:
+      - lab5_net
+    stdin_open: true
+    tty: true
+
+networks:
+  lab5_net:
+    driver: bridge
